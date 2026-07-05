@@ -1,0 +1,6 @@
+{
+  "name": "Chenyiyang Ou Personal Website",
+  "description": "Interactive, premium dark-themed personal portfolio website for Chenyiyang Ou (OCYY) featuring rich animations, hobbies, contact info, and custom tech interactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
