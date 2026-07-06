@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Code2, Gamepad2, Play, Terminal, Cpu, RefreshCw } from "lucide-react";
 
@@ -16,8 +16,15 @@ export default function HobbySection() {
     "[SYSTEM] Idle. Press RUN SYSTEM to compile and execute.",
   ]);
   const [isRunning, setIsRunning] = useState(false);
+  const runTimers = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => runTimers.current.forEach(clearTimeout);
+  }, []);
 
   const handleTemplateChange = (template: keyof typeof codeTemplates) => {
+    if (isRunning) return;
+
     setSelectedTemplate(template);
     setCodeContent(codeTemplates[template]);
     setConsoleLines([
@@ -26,6 +33,8 @@ export default function HobbySection() {
   };
 
   const runCode = () => {
+    const runningTemplate = selectedTemplate;
+
     setIsRunning(true);
     setConsoleLines((prev) => [
       ...prev,
@@ -33,7 +42,7 @@ export default function HobbySection() {
       "[COMPILER] Binding environment packages...",
     ]);
 
-    setTimeout(() => {
+    const linkerTimer = window.setTimeout(() => {
       setConsoleLines((prev) => [
         ...prev,
         "[LINKER] Port 2026 mapped successfully.",
@@ -41,12 +50,12 @@ export default function HobbySection() {
       ]);
     }, 600);
 
-    setTimeout(() => {
+    const finishTimer = window.setTimeout(() => {
       let finalStdout = "";
-      if (selectedTemplate === "ai") {
+      if (runningTemplate === "ai") {
         finalStdout =
           "🤖 [NEXUS AI]: 'Claim your power to change, and you have already begun to awaken.' System status: OPTIMAL.";
-      } else if (selectedTemplate === "sort") {
+      } else if (runningTemplate === "sort") {
         finalStdout =
           "⚙️ [SORT SUCCESS]: Brain-storm queue sorted. 42 crazy ideas ready to build.";
       } else {
@@ -60,23 +69,25 @@ export default function HobbySection() {
       ]);
       setIsRunning(false);
     }, 1400);
+
+    runTimers.current = [linkerTimer, finishTimer];
   };
 
   return (
     <div className="w-full flex flex-col gap-6">
       {/* 1. Header Tags */}
-      <div className="flex flex-wrap pb-3 gap-3">
-        <div className="px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 text-white shadow-lg whitespace-nowrap">
+      <div className="floating-grid flex flex-wrap pb-3 gap-3">
+        <div className="floating-card px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 text-white shadow-lg whitespace-nowrap">
           <Code2 className="w-4 h-4 text-orange-500" />
           编程世界 // CODE
         </div>
 
-        <div className="px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
+        <div className="floating-card floating-delay-1 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
           <Gamepad2 className="w-4 h-4 text-indigo-400" />
           游戏像素 // MC SANDBOX & Eggy Party
         </div>
 
-        <div className="px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
+        <div className="floating-card floating-delay-2 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
           <Cpu className="w-4 h-4 text-orange-500" />
           AI 与科技 // LABS
         </div>
@@ -91,13 +102,14 @@ export default function HobbySection() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6"
         >
           {/* Left Column: Template Selection and Code */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
+          <div className="floating-card lg:col-span-7 flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-brand-dark/50 border border-white/5 p-3 rounded-xl gap-3">
               <div className="flex gap-2 w-full sm:w-auto overflow-x-auto scrollbar-none pb-1 sm:pb-0">
                 <button
                   id="tpl-ai-btn"
                   onClick={() => handleTemplateChange("ai")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all ${
+                  disabled={isRunning}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "ai"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
@@ -108,7 +120,8 @@ export default function HobbySection() {
                 <button
                   id="tpl-sort-btn"
                   onClick={() => handleTemplateChange("sort")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all ${
+                  disabled={isRunning}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "sort"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
@@ -119,7 +132,8 @@ export default function HobbySection() {
                 <button
                   id="tpl-web-btn"
                   onClick={() => handleTemplateChange("web")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all ${
+                  disabled={isRunning}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "web"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
@@ -154,7 +168,7 @@ export default function HobbySection() {
           </div>
 
           {/* Right Column: Simulated Terminal Output */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="floating-card floating-delay-2 lg:col-span-5 flex flex-col gap-4 lg:pt-8">
             <div className="flex items-center gap-2 text-gray-400 font-mono text-xs px-1">
               <Terminal className="w-4 h-4 text-orange-500" />
               <span>PROCESS TERMINAL STDOUT</span>

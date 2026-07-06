@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight } from "lucide-react";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -10,39 +9,33 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
   const [step, setStep] = useState<number>(0);
 
   useEffect(() => {
-    // Step 0: "Hi" for 2.4 seconds
-    // Step 1: "I'm OCYY" for 3.2 seconds
-    // Step 2: Show the "Enter Space" launcher button for a responsive human-triggered entry
+    // Step 0 greets for 2 seconds, then Step 1 gets a full reading beat before the whole overlay fades out.
     const timers = [
       setTimeout(() => setStep(1), 2000),
-      setTimeout(() => onComplete(), 4700),
+      setTimeout(() => onComplete(), 5600),
     ];
 
     return () => timers.forEach(clearTimeout);
   }, []);
 
   return (
-    <div
+    <motion.div
       id="intro-overlay"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, filter: "blur(8px)" }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-darker overflow-hidden tech-grid"
     >
       {/* Absolute futuristic ambient lights */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow" />
+      <div
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow"
+        style={{ animationDelay: "-0.25s" }}
+      />
       <div
         className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl animate-pulse-slow"
-        style={{ animationDelay: "1.5s" }}
+        style={{ animationDelay: "0.55s" }}
       />
 
-      {/* Skipping option */}
-      {/* <div className="absolute top-8 right-8 z-55">
-        <button
-          id="skip-intro-btn"
-          onClick={onComplete}
-          className="px-4 py-1.5 rounded-full text-xs font-mono tracking-widest text-gray-500 hover:text-white border border-gray-800 hover:border-gray-500 bg-brand-dark/45 backdrop-blur-md transition-all duration-300 flex items-center gap-1"
-        >
-          SKIP INTRO <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div> */}
 
       <AnimatePresence mode="wait">
         {step === 0 && (
@@ -87,6 +80,6 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

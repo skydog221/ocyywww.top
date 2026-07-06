@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Globe, Copy, ExternalLink, Tv, Cpu, Sparkles, Mail } from "lucide-react";
+import {
+  Globe,
+  Copy,
+  ExternalLink,
+  Cpu,
+  Sparkles,
+  Mail,
+} from "lucide-react";
 
 export default function ContactCard() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -18,7 +25,7 @@ export default function ContactCard() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 w-full items-stretch">
+    <div className="floating-grid grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 w-full items-stretch">
       {/* 1. Emphasized Primary Blog Card (iskydog.top) - Taking 12 cols on mobile, 7 cols on desktop */}
       <motion.a
         id="contact-blog-card"
@@ -27,7 +34,7 @@ export default function ContactCard() {
         rel="noopener noreferrer"
         whileHover={{ y: -5, scale: 1.01 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="md:col-span-7 col-span-1 bg-white text-black rounded-3xl p-6 md:p-8 lg:p-9 relative overflow-hidden group flex flex-col justify-between min-h-96 shadow-xl border border-white/10"
+        className="floating-card md:col-span-7 col-span-1 bg-white text-black rounded-3xl p-6 md:p-8 lg:p-9 relative overflow-hidden group flex flex-col justify-between min-h-96 shadow-xl border border-white/10"
       >
         {/* Animated accent gradient background on hover */}
         <div className="absolute inset-0 bg-linear-to-tr from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -77,32 +84,8 @@ export default function ContactCard() {
       </motion.a>
 
       {/* 2. Secondary Social Channels Side Rack - Col Span 5 */}
-      <div className="md:col-span-5 col-span-1 flex flex-col gap-4">
+      <div className="md:col-span-5 col-span-1 flex flex-col gap-4 md:pt-6 lg:pt-10">
         {/* Bilibili Card */}
-        <motion.a
-          id="contact-bilibili-card"
-          href="https://space.bilibili.com/3493125039327905"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ x: 6, scale: 1.01 }}
-          className="glass-panel hover:border-pink-500/30 p-5 md:p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 min-h-24 relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-          <div className="flex items-center gap-4 md:gap-5 min-w-0">
-            <div className="w-13 h-13 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 group-hover:bg-pink-500/20 group-hover:scale-105 transition-all shrink-0">
-              <Tv className="w-5.5 h-5.5" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[10px] md:text-[11px] font-mono text-pink-400 tracking-[0.18em]">
-                VIDEO PRODUCTION
-              </div>
-              <div className="text-lg md:text-xl font-display font-bold text-white group-hover:text-pink-300 transition-colors leading-tight mt-1 truncate">
-                Bilibili 个人主页
-              </div>
-            </div>
-          </div>
-          <ExternalLink className="w-4.5 h-4.5 text-gray-600 group-hover:text-pink-400 transition-colors shrink-0" />
-        </motion.a>
 
         {/* Linux.do Card */}
         <motion.a
@@ -111,7 +94,7 @@ export default function ContactCard() {
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ x: 6, scale: 1.01 }}
-          className="glass-panel hover:border-yellow-600/30 p-5 md:p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 min-h-24 relative overflow-hidden"
+          className="floating-card floating-delay-2 glass-panel hover:border-yellow-600/30 p-5 md:p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 min-h-24 relative overflow-hidden"
         >
           <div className="absolute inset-0 bg-yellow-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           <div className="flex items-center gap-4 md:gap-5 min-w-0">
@@ -135,7 +118,7 @@ export default function ContactCard() {
           id="contact-email-card"
           href="mailto:skydog221@outlook.com"
           whileHover={{ x: 6, scale: 1.01 }}
-          className="glass-panel hover:border-cyan-500/30 p-5 md:p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 min-h-24 relative overflow-hidden"
+          className="floating-card floating-delay-3 glass-panel hover:border-cyan-500/30 p-5 md:p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 min-h-24 relative overflow-hidden"
         >
           <div className="absolute inset-0 bg-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           <div className="flex items-center gap-4 md:gap-5 min-w-0">
@@ -160,7 +143,7 @@ export default function ContactCard() {
           <motion.div
             id="contact-qq-card"
             whileHover={{ y: -3 }}
-            className="glass-panel hover:border-blue-500/30 p-4 md:p-5 rounded-2xl flex flex-col justify-between group relative overflow-hidden min-h-31 cursor-pointer"
+            className="floating-card floating-delay-2 glass-panel hover:border-blue-500/30 p-4 md:p-5 rounded-2xl flex flex-col justify-between group relative overflow-hidden min-h-31 cursor-pointer"
             onClick={() => copyToClipboard("2872332842", "qq")}
           >
             <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -185,9 +168,7 @@ export default function ContactCard() {
               </AnimatePresence>
             </div>
             <div>
-              <div className="text-xs text-gray-400 font-mono">
-                2872332842
-              </div>
+              <div className="text-xs text-gray-400 font-mono">2872332842</div>
               <div className="text-base font-display font-bold text-white group-hover:text-blue-300 transition-colors mt-1 leading-tight">
                 QQ 账号
               </div>
@@ -198,7 +179,7 @@ export default function ContactCard() {
           <motion.div
             id="contact-wechat-card"
             whileHover={{ y: -3 }}
-            className="glass-panel hover:border-emerald-500/30 p-4 md:p-5 rounded-2xl flex flex-col justify-between group relative overflow-hidden min-h-31 cursor-pointer"
+            className="floating-card floating-delay-3 glass-panel hover:border-emerald-500/30 p-4 md:p-5 rounded-2xl flex flex-col justify-between group relative overflow-hidden min-h-31 cursor-pointer"
             onClick={() => copyToClipboard("ocyy0221", "wechat")}
           >
             <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -223,9 +204,7 @@ export default function ContactCard() {
               </AnimatePresence>
             </div>
             <div>
-              <div className="text-xs text-gray-400 font-mono">
-                ocyy0221
-              </div>
+              <div className="text-xs text-gray-400 font-mono">ocyy0221</div>
               <div className="text-base font-display font-bold text-white group-hover:text-emerald-300 transition-colors mt-1 leading-tight">
                 微信账号
               </div>

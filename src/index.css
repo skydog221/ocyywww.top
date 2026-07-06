@@ -15,27 +15,31 @@
   --color-brand-accent: #ea580c; /* Deep Orange */
 }
 
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   background-color: #050505;
   color: #e0e0e0;
   font-family: var(--font-sans);
-  overflow-x: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 /* Glassmorphism utility */
@@ -69,6 +73,103 @@ body {
 }
 
 .animate-pulse-slow {
-  animation: pulse-slow 8s infinite ease-in-out;
+  animation: pulse-slow 2.2s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.progressive-section {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.progressive-section::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(249, 115, 22, 0.08), transparent 34%),
+    radial-gradient(circle at 86% 70%, rgba(99, 102, 241, 0.07), transparent 36%);
+  opacity: 0.55;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.section-label {
+  transform: translateX(clamp(0px, 2vw, 18px));
+}
+
+.floating-grid {
+  perspective: 1200px;
+}
+
+.floating-card {
+  will-change: transform;
+  transform: translateY(0);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.floating-card:hover {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.26), 0 0 42px rgba(249, 115, 22, 0.08);
+}
+
+.floating-delay-1 {
+  animation: float-card 7.5s ease-in-out 0.3s infinite;
+}
+
+.floating-delay-2 {
+  animation: float-card 8.5s ease-in-out 0.8s infinite;
+}
+
+.floating-delay-3 {
+  animation: float-card 9.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@media (max-width: 767px) {
+  .progressive-section::before {
+    inset: -10px;
+    opacity: 0.35;
+    filter: blur(12px);
+  }
+
+  .section-label {
+    transform: none;
+  }
+
+  .floating-card,
+  .floating-delay-1,
+  .floating-delay-2,
+  .floating-delay-3 {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .animate-spin-slow,
+  .floating-card,
+  .floating-delay-1,
+  .floating-delay-2,
+  .floating-delay-3 {
+    animation: none;
+    transition: none;
+  }
 }
 

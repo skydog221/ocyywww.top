@@ -21,6 +21,11 @@ export default function App() {
   const [aura, setAura] = useState<"cosmic" | "cyber" | "matrix">("cosmic");
   const [timeString, setTimeString] = useState<string>("");
 
+  const floatingSection = {
+    hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
+    show: { opacity: 1, y: 0, filter: "blur(0px)" },
+  };
+
   // Digital clock update
   useEffect(() => {
     const updateTime = () => {
@@ -125,12 +130,17 @@ export default function App() {
           {/* 2. Main Space Ingress */}
           <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-16 space-y-12 md:space-y-16 relative z-10">
             {/* Hero Bio Terminal Screen */}
-            <section
+            <motion.section
               id="hero-profile"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center pt-4"
+              variants={floatingSection}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="progressive-section grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center pt-4"
             >
               {/* Left Column: Huge typography biography */}
-              <div className="lg:col-span-8 space-y-5">
+              <div className="lg:col-span-8 space-y-5 lg:-translate-y-2">
                 <div className="flex items-center gap-2.5">
                   <Zap className="w-4 h-4 text-orange-500 animate-pulse" />
                   <span className="text-xs font-mono text-orange-500 tracking-widest uppercase">
@@ -148,8 +158,8 @@ export default function App() {
                 </div>
 
                 <p className="text-sm md:text-base text-gray-300 font-sans leading-relaxed max-w-2xl">
-                  Hello!I'm Chenyiyang Ou,a 14-year-old person who will become
-                  the best programmer in the world!
+                  Hello!I'm Chenyiyang Ou,a top 14-year-old student who will
+                  become the best programmer in the world!
                 </p>
 
                 {/* Direct quick launch bar */}
@@ -170,11 +180,11 @@ export default function App() {
               </div>
 
               {/* Right Column: High-tech holographic avatar node */}
-              <div className="lg:col-span-4 flex justify-center">
+              <div className="lg:col-span-4 flex justify-center lg:justify-end">
                 <motion.div
                   whileHover={{ rotateY: 15, rotateX: -10 }}
                   style={{ perspective: 1000 }}
-                  className="w-64 h-64 rounded-3xl bg-zinc-950/40 border border-white/5 relative flex items-center justify-center overflow-hidden shadow-2xl shadow-orange-500/5 group"
+                  className="floating-card floating-delay-1 w-58 h-58 sm:w-64 sm:h-64 rounded-3xl bg-zinc-950/40 border border-white/5 relative flex items-center justify-center overflow-hidden shadow-2xl shadow-orange-500/5 group"
                 >
                   <div className="absolute inset-0 bg-linear-to-br from-orange-500/15 to-indigo-500/10 opacity-60 group-hover:opacity-100 transition-opacity" />
 
@@ -201,34 +211,58 @@ export default function App() {
                   </div>
                 </motion.div>
               </div>
-            </section>
+            </motion.section>
 
             {/* Core philosophy & Motto Banner Section */}
-            <section id="mottos-rack">
+            <motion.section
+              id="mottos-rack"
+              variants={floatingSection}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, ease: "easeOut", delay: 0.05 }}
+              className="progressive-section"
+            >
               <MottoDisplay activeAura={aura} onAuraChange={setAura} />
-            </section>
+            </motion.section>
 
             {/* Modular Contact Rack Section */}
-            <section id="contacts-rack" className="space-y-5">
-              <div className="flex items-center gap-2">
+            <motion.section
+              id="contacts-rack"
+              variants={floatingSection}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.22 }}
+              transition={{ duration: 0.65, ease: "easeOut", delay: 0.08 }}
+              className="progressive-section space-y-5"
+            >
+              <div className="section-label flex items-center gap-2">
                 <Globe className="w-4 h-4 text-brand-blue" />
                 <span className="text-xs font-mono text-gray-500 tracking-[0.2em] uppercase">
                   COMMUNICATION FREQUENCIES // CONTACTS
                 </span>
               </div>
               <ContactCard />
-            </section>
+            </motion.section>
 
             {/* Modular Playable Hobbies Panel Section */}
-            <section id="hobbies-rack" className="space-y-5">
-              <div className="flex items-center gap-2">
+            <motion.section
+              id="hobbies-rack"
+              variants={floatingSection}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.65, ease: "easeOut", delay: 0.08 }}
+              className="progressive-section space-y-5"
+            >
+              <div className="section-label flex items-center gap-2">
                 <Layers className="w-4 h-4 text-brand-cyan" />
                 <span className="text-xs font-mono text-gray-500 tracking-[0.2em] uppercase">
                   INTERACTIVE PLAYGROUND // HOBBIES
                 </span>
               </div>
               <HobbySection />
-            </section>
+            </motion.section>
           </main>
 
           {/* 3. Sleek Footer with Highlighted Blog Link */}
