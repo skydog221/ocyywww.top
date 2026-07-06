@@ -143,7 +143,7 @@ export default function App() {
                     Chenyiyang Ou{" "}
                   </h1>
                   <h2 className="text-lg md:text-2xl font-display font-medium text-zinc-400">
-                    那个名字很长的极客，你过来
+                    多bug的啸天犬 / 啸狼klw- / skydog221
                   </h2>
                 </div>
 
@@ -160,7 +160,7 @@ export default function App() {
                   </span>
                   <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs font-mono text-gray-400 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                    Minecraft / 蛋仔
+                    Minecraft(Java) / 蛋仔
                   </span>
                   <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs font-mono text-gray-400 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
