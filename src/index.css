@@ -13,6 +13,18 @@
   --color-brand-dark: #18181b; /* Zinc 900 */
   --color-brand-darker: #050505; /* True Black */
   --color-brand-accent: #ea580c; /* Deep Orange */
+  
+  --color-text-main: #ffffff;
+  --color-text-muted: #d1d5db; /* gray-300 */
+  --color-sys-card-bg: rgba(9, 9, 11, 0.4);
+  --color-sys-card-inner: rgba(0, 0, 0, 0.4);
+  
+  --color-blog-card-bg: #18181b; /* zinc-900 */
+  --color-blog-card-text: #f4f4f5; /* zinc-100 */
+  --color-blog-card-desc: #a1a1aa; /* zinc-400 */
+  
+  --color-terminal-bg: rgba(0, 0, 0, 0.4);
+  --color-terminal-border: rgba(249, 115, 22, 0.3);
 }
 
 html {
@@ -26,9 +38,106 @@ body {
 }
 
 body {
-  background-color: #050505;
-  color: #e0e0e0;
+  background-color: var(--color-brand-darker, #050505);
+  color: var(--color-gray-100, #e0e0e0);
   font-family: var(--font-sans);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.theme-green {
+  --color-brand-purple: #22c55e;
+  --color-brand-blue: #3b82f6;
+  --color-brand-cyan: #22c55e;
+  --color-brand-dark: #dcfce7;
+  --color-brand-darker: #f0fdf4;
+  --color-brand-accent: #16a34a;
+
+  --color-orange-400: #4ade80;
+  --color-orange-500: #22c55e;
+  --color-orange-600: #16a34a;
+  --color-orange-800: #14532d;
+  
+  --color-indigo-500: #14b8a6;
+  --color-indigo-600: #0d9488;
+  --color-indigo-800: #0f766e;
+  
+  --color-amber-500: #84cc16;
+
+  --color-text-main: #171717; /* neutral-900 */
+  --color-text-muted: #3f3f46; /* zinc-700 */
+  --color-sys-card-bg: rgba(255, 255, 255, 0.7);
+  --color-sys-card-inner: rgba(255, 255, 255, 0.9);
+  
+  --color-blog-card-bg: #dcfce7;
+  --color-blog-card-text: #14532d;
+  --color-blog-card-desc: #166534;
+  
+  --color-terminal-bg: rgba(22, 163, 74, 0.1);
+  --color-terminal-border: rgba(34, 197, 94, 0.4);
+}
+
+.theme-green .tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(22, 163, 74, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 163, 74, 0.05) 1px, transparent 1px);
+}
+
+.theme-green .glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(22, 163, 74, 0.1);
+}
+.theme-green .glass-panel-glow {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.05);
+}
+
+.theme-pink {
+  --color-brand-purple: #ec4899;
+  --color-brand-blue: #8b5cf6;
+  --color-brand-cyan: #ec4899;
+  --color-brand-dark: #fce7f3;
+  --color-brand-darker: #fdf2f8;
+  --color-brand-accent: #db2777;
+
+  --color-orange-400: #f472b6;
+  --color-orange-500: #ec4899;
+  --color-orange-600: #db2777;
+  --color-orange-800: #831843;
+  
+  --color-indigo-500: #d946ef;
+  --color-indigo-600: #c026d3;
+  --color-indigo-800: #701a75;
+  
+  --color-amber-500: #f43f5e;
+
+  --color-text-main: #171717; /* neutral-900 */
+  --color-text-muted: #3f3f46; /* zinc-700 */
+  --color-sys-card-bg: rgba(255, 255, 255, 0.7);
+  --color-sys-card-inner: rgba(255, 255, 255, 0.9);
+  
+  --color-blog-card-bg: #fce7f3;
+  --color-blog-card-text: #831843;
+  --color-blog-card-desc: #9d174d;
+  
+  --color-terminal-bg: rgba(219, 39, 119, 0.1);
+  --color-terminal-border: rgba(236, 72, 153, 0.4);
+}
+
+.theme-pink .tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(219, 39, 119, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(219, 39, 119, 0.05) 1px, transparent 1px);
+}
+
+.theme-pink .glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(219, 39, 119, 0.1);
+}
+.theme-pink .glass-panel-glow {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  box-shadow: 0 0 30px rgba(236, 72, 153, 0.05);
 }
 
 * {
@@ -130,15 +239,15 @@ body {
 }
 
 .floating-delay-1 {
-  animation: float-card 7.5s ease-in-out 0.3s infinite;
+  animation: float-card 7.5s ease-in-out -1.8s infinite;
 }
 
 .floating-delay-2 {
-  animation: float-card 8.5s ease-in-out 0.8s infinite;
+  animation: float-card 8.5s ease-in-out -3.2s infinite;
 }
 
 .floating-delay-3 {
-  animation: float-card 9.5s ease-in-out 1.2s infinite;
+  animation: float-card 9.5s ease-in-out -4.6s infinite;
 }
 
 @keyframes float-card {
