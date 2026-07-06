@@ -16,8 +16,12 @@ import ContactCard from "./components/ContactCard";
 import MottoDisplay from "./components/MottoDisplay";
 import HobbySection from "./components/HobbySection";
 
+import ThemeSwitcher from "./components/ThemeSwitcher";
+import { applyTheme, getStoredTheme, storeTheme, type ThemeMode } from "./theme";
+
 export default function App() {
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
   const [aura, setAura] = useState<"cosmic" | "cyber" | "matrix">("cosmic");
   const [timeString, setTimeString] = useState<string>("");
 
@@ -25,6 +29,11 @@ export default function App() {
     hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
     show: { opacity: 1, y: 0, filter: "blur(0px)" },
   };
+
+  useEffect(() => {
+    applyTheme(theme);
+    storeTheme(theme);
+  }, [theme]);
 
   // Digital clock update
   useEffect(() => {
@@ -96,7 +105,7 @@ export default function App() {
                 </motion.div>
 
                 <div>
-                  <span className="font-display font-extrabold text-lg text-white tracking-wider">
+                  <span className="font-display font-extrabold text-lg text-[var(--color-text-main)] tracking-wider">
                     OCYY
                   </span>
                   <span className="text-[10px] text-gray-500 font-mono tracking-widest block leading-none">
@@ -120,6 +129,8 @@ export default function App() {
                     {timeString || "00:00:00"} UTC
                   </span>
                 </div>
+
+                <ThemeSwitcher theme={theme} onThemeChange={setTheme} />
               </div>
             </div>
           </header>
@@ -146,7 +157,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-2">
-                  <h1 className="text-4xl md:text-6xl font-display font-black tracking-tighter text-white">
+                  <h1 className="text-4xl md:text-6xl font-display font-black tracking-tighter text-[var(--color-text-main)]">
                     Chenyiyang Ou{" "}
                   </h1>
                   <h2 className="text-lg md:text-2xl font-display font-medium text-zinc-400">
@@ -154,7 +165,7 @@ export default function App() {
                   </h2>
                 </div>
 
-                <p className="text-sm md:text-base text-gray-300 font-sans leading-relaxed max-w-2xl">
+                <p className="text-sm md:text-base text-[var(--color-text-muted)] font-sans leading-relaxed max-w-2xl">
                   Hello!I'm Chenyiyang Ou,a top 14-year-old student who will
                   become the best programmer in the world!
                 </p>
@@ -181,7 +192,7 @@ export default function App() {
                 <motion.div
                   whileHover={{ rotateY: 15, rotateX: -10 }}
                   style={{ perspective: 1000 }}
-                  className="floating-card floating-delay-1 w-58 h-58 sm:w-64 sm:h-64 rounded-3xl bg-zinc-950/40 border border-white/5 relative flex items-center justify-center overflow-hidden shadow-2xl shadow-orange-500/5 group"
+                  className="floating-card floating-delay-1 w-58 h-58 sm:w-64 sm:h-64 rounded-3xl bg-[var(--color-sys-card-bg)] border border-[var(--color-terminal-border)] relative flex items-center justify-center overflow-hidden shadow-2xl shadow-orange-500/5 group"
                 >
                   <div className="absolute inset-0 bg-linear-to-br from-orange-500/15 to-indigo-500/10 opacity-60 group-hover:opacity-100 transition-opacity" />
 
@@ -190,10 +201,10 @@ export default function App() {
 
                   {/* Interactive inner graphic */}
                   <div className="text-center relative z-10 flex flex-col items-center">
-                    <div className="w-20 h-20 rounded-2xl bg-black/40 border border-orange-500/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-20 h-20 rounded-2xl bg-[var(--color-sys-card-inner)] border border-orange-500/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                       <Terminal className="w-10 h-10 text-orange-500" />
                     </div>
-                    <span className="text-base font-display font-extrabold text-white tracking-widest uppercase">
+                    <span className="text-base font-display font-extrabold text-[var(--color-text-main)] tracking-widest uppercase">
                       SYS: OCYY
                     </span>
                     <span className="text-[10px] text-orange-500 font-mono tracking-widest block mt-1">
@@ -263,7 +274,7 @@ export default function App() {
           </main>
 
           {/* 3. Sleek Footer with Highlighted Blog Link */}
-          <footer className="border-t border-white/5 bg-[#030305] py-10 relative z-10 mt-12">
+          <footer className="border-t border-white/5 bg-brand-darker py-10 relative z-10 mt-12">
             <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-3">
                 <ShieldCheck className="w-4 h-4 text-brand-purple" />
@@ -280,7 +291,7 @@ export default function App() {
                   href="https://iskydog.top"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white hover:text-brand-purple font-bold tracking-wider underline underline-offset-4 decoration-brand-purple/50 transition-colors"
+                  className="text-[var(--color-text-main)] hover:text-brand-purple font-bold tracking-wider underline underline-offset-4 decoration-brand-purple/50 transition-colors"
                 >
                   iskydog.top
                 </a>

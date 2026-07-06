@@ -77,17 +77,17 @@ export default function HobbySection() {
     <div className="w-full flex flex-col gap-6">
       {/* 1. Header Tags */}
       <div className="floating-grid flex flex-wrap pb-3 gap-3">
-        <div className="floating-card px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 text-white shadow-lg whitespace-nowrap">
+        <div className="floating-card px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-[var(--color-text-muted)] bg-[var(--color-text-main)]/5 border border-[var(--color-text-main)]/5 whitespace-nowrap">
           <Code2 className="w-4 h-4 text-orange-500" />
           编程世界 // CODE
         </div>
 
-        <div className="floating-card floating-delay-1 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
+        <div className="floating-card floating-delay-1 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-[var(--color-text-muted)] bg-[var(--color-text-main)]/5 border border-[var(--color-text-main)]/5 whitespace-nowrap">
           <Gamepad2 className="w-4 h-4 text-indigo-400" />
           游戏像素 // MC SANDBOX & Eggy Party
         </div>
 
-        <div className="floating-card floating-delay-2 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-gray-400 bg-white/5 border border-white/5 whitespace-nowrap">
+        <div className="floating-card floating-delay-2 px-5 py-2.5 rounded-xl font-display font-semibold text-xs tracking-wider flex items-center gap-2 text-[var(--color-text-muted)] bg-[var(--color-text-main)]/5 border border-[var(--color-text-main)]/5 whitespace-nowrap">
           <Cpu className="w-4 h-4 text-orange-500" />
           AI 与科技 // LABS
         </div>
@@ -102,7 +102,7 @@ export default function HobbySection() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6"
         >
           {/* Left Column: Template Selection and Code */}
-          <div className="floating-card lg:col-span-7 flex flex-col gap-4">
+          <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-brand-dark/50 border border-white/5 p-3 rounded-xl gap-3">
               <div className="flex gap-2 w-full sm:w-auto overflow-x-auto scrollbar-none pb-1 sm:pb-0">
                 <button
@@ -112,7 +112,7 @@ export default function HobbySection() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "ai"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      : "text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] hover:bg-[var(--color-text-main)]/5"
                   }`}
                 >
                   AI_Agent.ts
@@ -124,7 +124,7 @@ export default function HobbySection() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "sort"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      : "text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] hover:bg-[var(--color-text-main)]/5"
                   }`}
                 >
                   CosmicSort.ts
@@ -136,7 +136,7 @@ export default function HobbySection() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTemplate === "web"
                       ? "bg-orange-500/20 text-orange-500 font-semibold"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      : "text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] hover:bg-[var(--color-text-main)]/5"
                   }`}
                 >
                   BunServer.ts
@@ -155,7 +155,10 @@ export default function HobbySection() {
             </div>
 
             {/* Simulated Editor */}
-            <div className="relative border border-white/5 rounded-2xl bg-zinc-950 p-5 font-mono text-sm leading-relaxed overflow-x-auto min-h-75 shadow-inner text-gray-300">
+            <div 
+              className="floating-card relative border rounded-2xl p-5 font-mono text-sm leading-relaxed overflow-x-auto min-h-75 shadow-inner text-[var(--color-text-main)]"
+              style={{ backgroundColor: 'var(--color-terminal-bg)', borderColor: 'var(--color-terminal-border)' }}
+            >
               <div className="absolute top-4 right-4 flex gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
@@ -168,13 +171,16 @@ export default function HobbySection() {
           </div>
 
           {/* Right Column: Simulated Terminal Output */}
-          <div className="floating-card floating-delay-2 lg:col-span-5 flex flex-col gap-4 lg:pt-8">
-            <div className="flex items-center gap-2 text-gray-400 font-mono text-xs px-1">
+          <div className="lg:col-span-5 flex flex-col gap-4 lg:pt-8">
+            <div className="flex items-center gap-2 text-[var(--color-text-muted)] font-mono text-xs px-1">
               <Terminal className="w-4 h-4 text-orange-500" />
               <span>PROCESS TERMINAL STDOUT</span>
             </div>
 
-            <div className="flex-1 bg-zinc-950 border border-white/5 rounded-2xl p-4 font-mono text-xs flex flex-col justify-between min-h-87.5">
+            <div 
+              className="floating-card floating-delay-2 flex-1 border rounded-2xl p-4 font-mono text-xs flex flex-col justify-between min-h-87.5"
+              style={{ backgroundColor: 'var(--color-terminal-bg)', borderColor: 'var(--color-terminal-border)' }}
+            >
               <div className="space-y-2.5 max-h-75 overflow-y-auto pr-1">
                 {consoleLines.map((line, i) => (
                   <div
@@ -185,25 +191,25 @@ export default function HobbySection() {
                         : line.startsWith("✨") || line.includes("SUCCESS")
                           ? "text-emerald-400"
                           : line.startsWith("[SYSTEM]")
-                            ? "text-gray-500"
+                            ? "text-[var(--color-text-muted)]"
                             : line.startsWith("[COMPILER]") ||
                                 line.startsWith("[LINKER]")
                               ? "text-indigo-400"
-                              : "text-gray-300"
+                              : "text-[var(--color-text-main)]"
                     }`}
                   >
                     {line}
                   </div>
                 ))}
                 {isRunning && (
-                  <div className="text-gray-500 animate-pulse flex items-center gap-2">
+                  <div className="text-[var(--color-text-muted)] animate-pulse flex items-center gap-2">
                     <RefreshCw className="w-3 h-3 animate-spin text-orange-500" />
                     Executing process pipeline...
                   </div>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-gray-600 text-[10px]">
+              <div className="pt-4 border-t border-[var(--color-text-main)]/5 flex items-center justify-between text-[var(--color-text-muted)] text-[10px]">
                 <span>PID: {isRunning ? "3000" : "IDLE"}</span>
                 <span>100% ASYNC READY</span>
               </div>

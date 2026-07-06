@@ -33,7 +33,7 @@ export default function MottoDisplay({ activeAura }: MottoDisplayProps) {
           {/* Motto 1 (English - Typographic styling) */}
           <div className="relative pl-4 border-l-2 border-orange-500/40">
             <h3 className="text-xs font-mono text-orange-500 tracking-wider uppercase mb-1">MOTTO I // EN</h3>
-            <blockquote className="text-xl md:text-2xl font-sans font-light tracking-wide text-gray-100 italic leading-relaxed">
+            <blockquote className="text-xl md:text-2xl font-sans font-light tracking-wide text-[var(--color-text-main)] italic leading-relaxed">
               "Claim your power to change, and you have already begun to awaken."
             </blockquote>
           </div>
@@ -41,7 +41,7 @@ export default function MottoDisplay({ activeAura }: MottoDisplayProps) {
           {/* Motto 2 (Chinese - Cyberpunk styling) */}
           <div className="relative pl-4 border-l-2 border-indigo-500/40">
             <h3 className="text-xs font-mono text-indigo-400 tracking-wider uppercase mb-1">MOTTO II // CN</h3>
-            <p className="text-2xl md:text-3xl font-display font-black tracking-tighter text-white">
+            <p className="text-2xl md:text-3xl font-display font-black tracking-tighter text-[var(--color-text-main)]">
               自己的地球，<span className="bg-clip-text text-transparent bg-linear-to-r from-orange-400 to-indigo-400">Online 的世界</span>
             </p>
           </div>

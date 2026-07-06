@@ -34,13 +34,13 @@ export default function ContactCard() {
         rel="noopener noreferrer"
         whileHover={{ y: -5, scale: 1.01 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="floating-card md:col-span-7 col-span-1 bg-white text-black rounded-3xl p-6 md:p-8 lg:p-9 relative overflow-hidden group flex flex-col justify-between min-h-96 shadow-xl border border-white/10"
+        className="floating-card md:col-span-7 col-span-1 bg-blog-card-bg text-blog-card-text rounded-3xl p-6 md:p-8 lg:p-9 relative overflow-hidden group flex flex-col justify-between min-h-96 shadow-xl border border-white/10 transition-colors duration-500"
       >
         {/* Animated accent gradient background on hover */}
         <div className="absolute inset-0 bg-linear-to-tr from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
         {/* Decorative background grid and icons */}
-        <div className="absolute right-5 bottom-7 opacity-[0.055] text-black group-hover:scale-105 transition-transform duration-500 pointer-events-none">
+        <div className="absolute right-5 bottom-7 opacity-10 text-blog-card-desc group-hover:scale-105 transition-transform duration-500 pointer-events-none">
           <Globe className="w-44 h-44 md:w-52 md:h-52 stroke-[0.5]" />
         </div>
 
@@ -56,27 +56,27 @@ export default function ContactCard() {
             <Sparkles className="w-4 h-4 text-[#f97316] animate-pulse" />
           </div>
 
-          <h3 className="text-[11px] md:text-xs font-mono text-zinc-500 tracking-[0.24em] mb-2.5 font-semibold">
+          <h3 className="text-[11px] md:text-xs font-mono text-blog-card-desc tracking-[0.24em] mb-2.5 font-semibold transition-colors duration-500">
             MY BLOG & HUB
           </h3>
 
-          <h2 className="text-4xl md:text-[3.25rem] lg:text-[3.5rem] font-display font-black tracking-tight leading-[0.95] mb-5 italic">
+          <h2 className="text-4xl md:text-[3.25rem] lg:text-[3.5rem] font-display font-black tracking-tight leading-[0.95] mb-5 italic transition-colors duration-500">
             iskydog<span className="text-[#f97316]">.</span>top
           </h2>
 
-          <p className="text-sm md:text-base text-zinc-600 max-w-132 font-sans leading-7 mb-6">
+          <p className="text-sm md:text-base text-blog-card-desc max-w-132 font-sans leading-7 mb-6 transition-colors duration-500">
             个人技术沉淀，不过大部分都是生活中的吐槽！就当互联网日记本啦~
           </p>
         </div>
 
         <div className="relative z-10 pt-8 md:pt-10 flex flex-col sm:flex-row gap-4 sm:items-end sm:justify-between">
-          <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] md:text-xs text-zinc-400 font-mono tracking-[0.08em]">
+          <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] md:text-xs text-blog-card-desc/60 font-mono tracking-[0.08em]">
             <span>PROTOCOL: HTTPS</span>
             <span>//</span>
             <span>STATUS: ACTIVE</span>
           </div>
 
-          <div className="px-5 py-3 rounded-xl text-sm font-display font-semibold tracking-wide bg-black text-white shadow-md flex items-center gap-2 border border-black/10 self-start sm:self-auto">
+          <div className="px-5 py-3 rounded-xl text-sm font-display font-semibold tracking-wide bg-[var(--color-brand-purple)] text-white shadow-md flex items-center gap-2 border border-white/10 self-start sm:self-auto hover:brightness-110 transition-all">
             EXPLORE BLOG
             <ExternalLink className="w-3.5 h-3.5" />
           </div>
@@ -105,7 +105,7 @@ export default function ContactCard() {
               <div className="text-[10px] md:text-[11px] font-mono text-yellow-500 tracking-[0.18em]">
                 TECH COMMUNITY
               </div>
-              <div className="text-lg md:text-xl font-display font-bold text-white group-hover:text-yellow-400 transition-colors leading-tight mt-1 truncate">
+              <div className="text-lg md:text-xl font-display font-bold text-[var(--color-text-main)] group-hover:text-yellow-400 transition-colors leading-tight mt-1 truncate">
                 Linux.do Community
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function ContactCard() {
               <div className="text-[10px] md:text-[11px] font-mono text-cyan-400 tracking-[0.18em]">
                 EMAIL CHANNEL
               </div>
-              <div className="text-lg md:text-xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight mt-1 truncate">
+              <div className="text-lg md:text-xl font-display font-bold text-[var(--color-text-main)] group-hover:text-cyan-300 transition-colors leading-tight mt-1 truncate">
                 skydog221@outlook.com
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function ContactCard() {
             </div>
             <div>
               <div className="text-xs text-gray-400 font-mono">2872332842</div>
-              <div className="text-base font-display font-bold text-white group-hover:text-blue-300 transition-colors mt-1 leading-tight">
+              <div className="text-base font-display font-bold text-[var(--color-text-main)] group-hover:text-blue-300 transition-colors mt-1 leading-tight">
                 QQ 账号
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function ContactCard() {
             </div>
             <div>
               <div className="text-xs text-gray-400 font-mono">ocyy0221</div>
-              <div className="text-base font-display font-bold text-white group-hover:text-emerald-300 transition-colors mt-1 leading-tight">
+              <div className="text-base font-display font-bold text-[var(--color-text-main)] group-hover:text-emerald-300 transition-colors mt-1 leading-tight">
                 微信账号
               </div>
             </div>
