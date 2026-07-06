@@ -84,18 +84,15 @@ export default function App() {
           {/* 1. Header Control Deck */}
           <header className="sticky top-0 z-40 w-full border-b border-white/5 bg-brand-darker/60 backdrop-blur-xl transition-all duration-300">
             <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <motion.div
-                  whileHover={{ rotate: 18 }}
-                  className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${
-                    aura === "cosmic"
-                      ? "border-orange-500/30 bg-orange-500/5 text-orange-500"
-                      : aura === "cyber"
-                        ? "border-indigo-400/30 bg-indigo-500/5 text-indigo-400"
-                        : "border-amber-500/30 bg-amber-500/5 text-amber-400"
-                  }`}
+                  className={`w-9 h-9md:w-9 md:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all`}
                 >
-                  <Cpu className="w-5 h-5 animate-pulse" />
+                  <img
+                    src="https://m.ccw.site/user_projects_assets/71fda09e6b59355519a8f1d40b40df18.png"
+                    className="w-full h-full rounded-full object-cover"
+                    alt="OCYY avatar"
+                  />
                 </motion.div>
 
                 <div>

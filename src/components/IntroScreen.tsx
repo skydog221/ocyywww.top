@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -7,6 +7,24 @@ interface IntroScreenProps {
 
 export default function IntroScreen({ onComplete }: IntroScreenProps) {
   const [step, setStep] = useState<number>(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldUseCheapMotion = isMobile || prefersReducedMotion;
+  const hiExitMotion = shouldUseCheapMotion
+    ? { opacity: 0, y: -32, scale: 1.02 }
+    : { opacity: 0, y: -40, filter: "blur(10px)", scale: 1.05 };
+  const overlayExitMotion = shouldUseCheapMotion
+    ? { opacity: 0 }
+    : { opacity: 0, filter: "blur(8px)" };
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const syncMobileState = () => setIsMobile(mobileQuery.matches);
+
+    syncMobileState();
+    mobileQuery.addEventListener("change", syncMobileState);
+    return () => mobileQuery.removeEventListener("change", syncMobileState);
+  }, []);
 
   useEffect(() => {
     // Step 0 greets for 2 seconds, then Step 1 gets a full reading beat before the whole overlay fades out.
@@ -22,17 +40,17 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     <motion.div
       id="intro-overlay"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, filter: "blur(8px)" }}
+      exit={overlayExitMotion}
       transition={{ duration: 0.6, ease: "easeInOut" }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-darker overflow-hidden tech-grid"
     >
       {/* Absolute futuristic ambient lights */}
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow"
+        className="intro-ambient-light absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow"
         style={{ animationDelay: "-0.25s" }}
       />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl animate-pulse-slow"
+        className="intro-ambient-light absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl animate-pulse-slow"
         style={{ animationDelay: "0.55s" }}
       />
 
@@ -43,7 +61,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
             key="intro-hi"
             initial={{ opacity: 0, y: 40, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -40, filter: "blur(10px)", scale: 1.05 }}
+            exit={hiExitMotion}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
             className="flex flex-col items-center justify-center"
           >
